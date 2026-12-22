@@ -1,0 +1,67 @@
+html{font-size:calc(100% * var(--a11y-font-scale,1.125));transition:none}
+:root{--primary:30 85% 26%;--muted-foreground:218 22% 26%;--primary-foreground:0 0% 100%;--ring:209 90% 32%;--field:#647287}
+.dark{--primary:38 98% 74%;--muted-foreground:215 22% 85%;--primary-foreground:220 25% 8%;--ring:39 100% 76%;--field:#9aaabd}
+main .text-gradient{color:hsl(var(--primary));background:none;-webkit-text-fill-color:currentColor}
+main :is(.text-xs,.text-sm,[class~="text-[10px]"]),[role=option],footer.bg-slate-700 .container div{font-size:1rem;line-height:1.5}
+main .uppercase,footer.bg-slate-700 img+div{text-transform:none;letter-spacing:.015em;font-weight:500}
+main p{line-height:1.65}
+main :is(h1,h2,h3){line-height:1.15;overflow-wrap:anywhere}
+main .grid>*,main .flex>*{min-width:0}
+main :is(input,textarea,button[role=combobox],#home a.border-border){border:2px solid var(--field);font-size:1rem}
+main :is(button,a).rounded-full:not(.w-12){white-space:normal;min-height:2.9rem;height:auto;padding-block:.65rem;line-height:1.35;text-align:center}
+main :is(button,a).bg-primary:hover{background:hsl(var(--primary));text-decoration:underline}
+main :is(input,textarea,button,a):focus-visible,[role=option]:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:3px}
+main .text-primary\/90{color:hsl(var(--primary))}
+#contacts .group .font-display{font-family:Inter,sans-serif;font-size:1.1rem;overflow-wrap:anywhere;font-weight:500}
+#contacts .group .w-12{min-width:3rem}
+#contacts .flex.gap-5{gap:.75rem}
+#new .flex.justify-between,#order .flex.justify-between{flex-wrap:wrap;row-gap:.5rem}
+#home .grid-cols-3{gap:.8rem;max-width:100%}
+#home .grid-cols-3 .text-xs{overflow-wrap:anywhere}
+#home .absolute.bottom-8{display:none}
+#home h1{font-size:clamp(2rem,7vw,5rem)}
+#home .opacity-40{opacity:.15}
+#home .text-balance{ text-wrap:pretty }
+#home .border-border.bg-transparent{background:hsl(var(--background))}
+#order button.text-left{border-width:2px;border-color:var(--field)}
+#order button.text-left.border-primary{border-color:hsl(var(--primary));outline:2px solid hsl(var(--primary))}
+.vp .vp-setting,.vp .vp-setting [role=group] button,.vp .vp-lang button{font-size:max(16px,.9rem)}
+.vp .vp-setting:last-child button:nth-child(2){font-size:19px}
+.vp .vp-setting:last-child button:nth-child(3){font-size:23px}
+.vp .vp-setting [role=group] button{height:44px}
+.vp :focus-visible{outline:3px solid white;outline-offset:2px}
+@media(max-width:1250px){
+ #new .grid-cols-1{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+ #sales .grid-cols-1,#order .md\:grid-cols-3{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ main .container{padding-inline:16px}
+ main section:not(#home){padding-block:3.5rem}
+ #home .container{padding-block:2.5rem}
+ #home .grid-cols-3{grid-template-columns:1fr;gap:.75rem;padding-top:1rem}
+ #home .grid-cols-3>div{padding:0;display:flex;gap:.75rem;align-items:center}
+ #home .grid-cols-3 .text-3xl{font-size:1.4rem;flex:none}
+ #home a.rounded-full{width:100%;padding-inline:.65rem}
+ #new .grid-cols-1{grid-template-columns:1fr}
+ main h2.text-4xl{font-size:clamp(1.6rem,8.5vw,2.1rem)}
+ main .p-8,main .p-6{padding:1rem}
+ main .mt-16{margin-top:2rem}
+ #contacts .flex.gap-5{gap:.5rem}
+ #contacts .group .w-12{min-width:44px;width:44px;height:44px}
+ #contacts .group .font-display{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.vp-bar nav{gap:clamp(14px,1.3cqw,22px)}
+.vp-bar nav a,.vp-bar .vp-book{font-size:1rem}
+#home .grid-cols-3>div{min-width:0}
+#order [role=combobox]{white-space:normal;text-align:left;height:auto;min-height:3rem}
+#order [role=combobox] span{display:block;overflow:visible}
+[role=option]{min-height:44px}
+@media(max-width:1000px){#order .md\:grid-cols-2{grid-template-columns:1fr}}
+@media(max-width:540px){#home h1{font-size:2.15rem}#order h3{font-size:1.22rem}}
+main p,main label,main h4,#order button,#new .uppercase{overflow-wrap:anywhere;hyphens:auto}
+main .grid .shrink-0{min-width:revert}
+@media(max-width:380px){#order button.text-left .p-6{padding-inline:.6rem}}
+main :is(.animate-fade-up,.animate-fade-in){animation:none;opacity:1;transform:none}

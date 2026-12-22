@@ -1,0 +1,36 @@
+/* OPTICS O: flat sides with softly squared corners. */
+:root {
+  --vp-small: .55rem;
+  --vp-control: .75rem;
+  --vp-bar: 1.125rem;
+  --vp-card: clamp(1.25rem, 2.3vw, 2rem);
+}
+.vp .vp-bar, .vp #vp-panel:not([hidden]) {border-radius:var(--vp-bar)}
+.vp :is(.vp-icon,.vp-lang,[role=group],nav a),
+.vp .vp-setting [role=group] button,
+main .rounded-full:where(:not(.blur-3xl)), [role=option] {
+  border-radius:var(--vp-small);
+}
+.vp .vp-book, .vp .vp-toggle,
+main :is(a,button).rounded-full, main :is(input,textarea,[role=combobox]),
+[data-radix-popper-content-wrapper] [role=listbox] {
+  border-radius:var(--vp-control);
+}
+.vp .vp-prefs button {border-radius:calc(var(--vp-small) - 2px)}
+main .rounded-sm, main .rounded-3xl, footer.bg-slate-700 {
+  border-radius:var(--vp-card);
+}
+footer.bg-slate-700 {border-bottom-left-radius:0;border-bottom-right-radius:0}
+#home .aspect-square.rounded-full {border-radius:23%}
+#order form button[type=submit] {border-radius:.88rem}
+@supports (corner-shape:superellipse(1.35)) {
+  .vp :is(.vp-bar,#vp-panel,.vp-icon,.vp-book,.vp-lang,[role=group],button,nav a),
+  main :is(.rounded-full,.rounded-sm,.rounded-3xl,input,textarea,[role=combobox]),
+  footer.bg-slate-700,[role=listbox],[role=option] {
+    corner-shape:superellipse(1.35);
+  }
+}
+@container (max-width:540px) {
+  .vp-open .vp-bar {border-radius:var(--vp-bar) var(--vp-bar) 0 0}
+  .vp #vp-panel:not([hidden]) {border-radius:0 0 var(--vp-bar) var(--vp-bar)}
+}
